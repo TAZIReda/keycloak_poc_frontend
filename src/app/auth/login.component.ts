@@ -7,8 +7,14 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-login',
     template: `
         <form (submit)="login(username, password)">
-            <input type="text" [(ngModel)]="username" placeholder="Username" />
             <input
+                type="text"
+                name="username"
+                [(ngModel)]="username"
+                placeholder="Username"
+            />
+            <input
+                name="password"
                 type="password"
                 [(ngModel)]="password"
                 placeholder="Password"
@@ -17,7 +23,7 @@ import { FormsModule } from '@angular/forms';
         </form>
     `,
     standalone: true,
-    imports: [FormsModule], // Add FormsModule here
+    imports: [FormsModule],
 })
 export class LoginComponent {
     username = '';
@@ -26,6 +32,7 @@ export class LoginComponent {
     constructor(private authService: AuthService, private router: Router) {}
 
     login(username: string, password: string) {
+        console.log('login', this.username, this.password);
         if (this.authService.login(username, password)) {
             this.router.navigate(['/']);
         } else {

@@ -12,6 +12,7 @@ export class AuthService {
     ) {}
 
     login(username: string, password: string): boolean {
+        console.log(username, password);
         if (username === 'admin' && password === 'admin') {
             this.tokenService.saveToken('mock-token');
             this.credentialsService.saveCredentials({ username, password });

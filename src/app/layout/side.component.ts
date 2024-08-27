@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-side',
@@ -32,5 +33,6 @@ import { Component } from '@angular/core';
         `,
     ],
     standalone: true,
+    imports: [RouterLink],
 })
 export class SideComponent {}

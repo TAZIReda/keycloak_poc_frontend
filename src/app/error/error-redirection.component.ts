@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-error-redirection',
@@ -26,6 +26,7 @@ import { ActivatedRoute } from '@angular/router';
         `,
     ],
     standalone: true,
+    imports: [RouterLink],
 })
 export class ErrorRedirectionComponent {
     errorTitle: string;
