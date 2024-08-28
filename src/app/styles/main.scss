@@ -1,4 +1,8 @@
-$primary-color: #3498db;
+@use "@carbon/styles/scss/config" with (
+  $font-path: "@ibm/plex"
+);
+@use "@carbon/styles";
+$primary-color: #0681d3;
 
 body {
     margin: 0;

@@ -8,6 +8,7 @@ import { RouterLink } from '@angular/router';
             <ul>
                 <li><a routerLink="/">dashboard</a></li>
                 <li><a routerLink="/features">features</a></li>
+                <li><a routerLink="/users">users</a></li>
             </ul>
         </aside>
     `,

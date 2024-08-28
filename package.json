@@ -18,8 +18,17 @@
         "@angular/platform-browser": "^17.2.8",
         "@angular/platform-browser-dynamic": "^17.2.8",
         "@angular/router": "^17.2.8",
+        "@carbon/icon-helpers": "^10.37.0",
+        "@carbon/icons": "^11.14.0",
+        "@carbon/styles": "^1.57.0",
+        "@carbon/telemetry": "^0.1.0",
+        "@carbon/utils-position": "^1.1.4",
+        "data-lib": "file:/Users/tarekgacem/Desktop/My_projects/smartest/ui-lib-smartest/data-lib/data-lib-1.1.0.tgz",
+        "ngx-color-picker": "^17.0.0",
         "rxjs": "~7.8.0",
         "tslib": "^2.3.0",
+        "ui-components-lib": "file:./dist/ui-components-lib",
+        "xlsx": "^0.18.5",
         "zone.js": "~0.14.10"
     },
     "devDependencies": {

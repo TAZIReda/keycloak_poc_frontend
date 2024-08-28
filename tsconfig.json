@@ -3,26 +3,35 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "preserveConstEnums": true,
     "outDir": "./dist/out-tsc",
+    "resolveJsonModule": true,
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
+    "noImplicitAny": false,
     "noFallthroughCasesInSwitch": true,
+    "strictPropertyInitialization": false,
     "skipLibCheck": true,
     "isolatedModules": true,
     "esModuleInterop": true,
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
     "lib": [
       "ES2022",
       "dom"
-    ]
+    ],
+    "paths": {
+        "ui-components-lib":["./dist/ui-components-lib"],
+        "data-lib":["./data-lib-dist"]
+    },
+    
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -1,7 +1,8 @@
-import { RouterModule } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { Component } from '@angular/core';
 import { SideComponent } from './side.component';
 import { HeaderComponent } from './header.component';
+import { UsersTableComponent } from '../features/users/users-table.component';
 
 @Component({
     selector: 'app-main',
@@ -34,6 +35,11 @@ import { HeaderComponent } from './header.component';
         `,
     ],
     standalone: true,
-    imports: [HeaderComponent, SideComponent, RouterModule],
+    imports: [
+        HeaderComponent,
+        SideComponent,
+        RouterOutlet,
+        UsersTableComponent,
+    ],
 })
 export class MainComponent {}
