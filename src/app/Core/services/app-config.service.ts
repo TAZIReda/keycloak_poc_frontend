@@ -10,6 +10,7 @@ export class AppConfigService {
         apiUrl: 'https://api.example.com',
         apiKey: 'API_KEY',
     };
+    //loadConfig : json config loaded
 
     getConfig(): AppConfigModel {
         return this.config;
@@ -22,6 +23,7 @@ export class AppConfigService {
     getConfigValue<Key extends keyof AppConfigModel>(
         key: Key
     ): AppConfigModel[Key] {
+        // take hierarchy in consideration
         return this.config[key];
     }
 }
