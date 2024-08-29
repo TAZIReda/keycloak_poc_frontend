@@ -1,3 +1,7 @@
+import {
+    apiPathsExtended,
+    ApiProviderService,
+} from './../../core/services/api-provider.service';
 import { DataSource, CustomStore } from 'data-lib';
 import { Component, TemplateRef, ViewChild } from '@angular/core';
 import {
@@ -12,6 +16,7 @@ import {
 import { PaginationProperties } from 'ui-components-lib/lib/components/table/table.component';
 import { lastValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { ApiService } from '../../core/services/api.service';
 
 // Use the imported functions/variables as needed
 
@@ -51,11 +56,15 @@ export class UsersTableComponent {
 
     filter1 = '';
 
-    constructor(private httpClient: HttpClient) {}
+    constructor(
+        private httpClient: HttpClient,
+        private apiProviderService: ApiProviderService,
+        private apiService: ApiService
+    ) {}
 
     dataSource: DataSource;
 
-    title = 'Table POC 5';
+    title = 'Users table';
     @ViewChild('filter') filter: TemplateRef<any> | undefined;
     @ViewChild('filterableHeaderTemplate')
     protected filterableHeaderTemplate: TemplateRef<any> | undefined;
@@ -63,14 +72,25 @@ export class UsersTableComponent {
     protected paginationTableItemTemplate: TemplateRef<any> | undefined;
 
     async ngOnInit() {
-        const SERVICE_URL = 'https://jsonplaceholder.typicode.com/posts';
+        const postsApiPath = this.apiProviderService.getApiPath(
+            apiPathsExtended.USERS
+        );
         const customStore = new CustomStore({
             // these are example of crud operations that can be done on the model using custom store
 
             load: (loadOptions: any = {}) => {
-                let basicUrl = SERVICE_URL;
+                let basicUrl = postsApiPath;
                 if (Object.keys(loadOptions).length === 0) {
-                    return lastValueFrom(this.httpClient.get(basicUrl));
+                    return this.apiService
+                        .get(basicUrl)
+                        .toPromise()
+                        .then((data) => {
+                            return data.body;
+                        })
+                        .catch((error) => {
+                            console.error('error: ', error);
+                        });
+                    // return lastValueFrom(this.httpClient.get(basicUrl));
                 }
                 if (
                     loadOptions.remoteOperations?.paging &&
@@ -106,18 +126,29 @@ export class UsersTableComponent {
                     console.log(basicUrl);
                 }
 
-                return lastValueFrom(this.httpClient.get(basicUrl));
+                return this.apiService
+                    .get(basicUrl)
+                    .toPromise()
+                    .then((data) => {
+                        return data.body;
+                    })
+                    .catch((error) => {
+                        console.error('error: ', error);
+                    });
+                // return lastValueFrom(this.httpClient.get(basicUrl));
             },
             byKey: async (key: any) => {
                 return await lastValueFrom(
                     this.httpClient.get(
-                        SERVICE_URL + '/' + encodeURIComponent(key)
+                        postsApiPath + '/' + encodeURIComponent(key)
                     )
                 );
             },
 
             insert: (values: any) => {
-                return lastValueFrom(this.httpClient.post(SERVICE_URL, values));
+                return lastValueFrom(
+                    this.httpClient.post(postsApiPath, values)
+                );
             },
 
             update: (values: any) => {
@@ -126,7 +157,7 @@ export class UsersTableComponent {
                 let key = values.id;
                 return lastValueFrom(
                     this.httpClient.put(
-                        SERVICE_URL + '/' + encodeURIComponent(key),
+                        postsApiPath + '/' + encodeURIComponent(key),
                         values
                     )
                 );
@@ -137,7 +168,7 @@ export class UsersTableComponent {
                 // in our case the key is the 'id' field
                 let key = values.id;
                 return lastValueFrom(
-                    this.httpClient.delete(`${SERVICE_URL}/${key}`)
+                    this.httpClient.delete(`${postsApiPath}/${key}`)
                 );
             },
         });

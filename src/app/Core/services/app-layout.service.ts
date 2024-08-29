@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { MenuItem } from '../models/menu-item.model';
 import { NavigationEnd, Router } from '@angular/router';
-import { BehaviorSubject, Observable, ReplaySubject, Subscription } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',

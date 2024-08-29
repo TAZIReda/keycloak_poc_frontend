@@ -1,22 +1,39 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
-import { Observable } from 'rxjs';
+import { AppConfigService } from './app-config.service';
 
+export enum apiPathsExtended {
+    // analytics
+    USERS = 'USERS',
+}
 @Injectable({
     providedIn: 'root',
 })
-export class APIProviderService {
-    constructor(private apiService: ApiService) {}
+export class ApiProviderService {
+    constructor(private appConfigService: AppConfigService) {}
 
-    fetchUserProfile(userId: string): Observable<any> {
-        return this.apiService.get(`users/${userId}`);
+    getApiPath(
+        apiName: any,
+        pathVariableValue?: string,
+        pathVariableValue2?: string
+    ) {
+        switch (apiName) {
+            case apiPathsExtended.USERS: {
+                return (
+                    this.getRealtimeApiPath() +
+                    this.appConfigService.getConfigValue(
+                        'appConfig.apiPaths.usersApi.basePath'
+                    ) +
+                    this.appConfigService.getConfigValue(
+                        'appConfig.apiPaths.usersApi.allUsers.path'
+                    )
+                );
+            }
+        }
     }
-
-    updateUserProfile(userId: string, data: any): Observable<any> {
-        return this.apiService.put(`users/${userId}`, data);
-    }
-
-    deleteUserAccount(userId: string): Observable<any> {
-        return this.apiService.delete(`users/${userId}`);
+    getRealtimeApiPath() {
+        return this.appConfigService.getConfigValue(
+            'appConfig.apiServer.basePath'
+        );
     }
 }

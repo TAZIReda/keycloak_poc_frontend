@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { throwError } from 'rxjs/index';
-import { catchError } from 'rxjs/operators';
-
+import { Observable, throwError, catchError } from 'rxjs';
 export const httpOptions = {
     headers: new HttpHeaders({
         'Content-Type': 'application/json;charset=UTF-8',

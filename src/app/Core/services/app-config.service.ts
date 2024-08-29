@@ -14,11 +14,14 @@ export class AppConfigService {
     constructor(private http: HttpClient) {}
 
     loadConfig(): Observable<void> {
-        return this.http.get<any>('assets/config/env-config/env-config.json').pipe(
-            map((envConfig) => {
-                this.config = {...envConfig };
-            })
-        );
+        return this.http
+            .get<any>('assets/config/app-config/app-config.json')
+            .pipe(
+                map((appConfig) => {
+                    console.log(appConfig);
+                    this.config = { ...appConfig };
+                })
+            );
     }
 
     getConfig(): AppConfigModel {
@@ -29,10 +32,24 @@ export class AppConfigService {
         this.config = { ...this.config, ...newConfig };
     }
 
-    getConfigValue<Key extends keyof AppConfigModel>(
-        key: Key
-    ): AppConfigModel[Key] {
-        // take hierarchy in consideration
-        return this.config[key];
+    getConfigValue(path: string): any {
+        if (!path) {
+            return undefined;
+        }
+
+        const keys = path.split('.');
+        let value: any = this.config;
+
+        for (const key of keys) {
+            if (value === null || typeof value !== 'object') {
+                return undefined;
+            }
+            value = value[key];
+            if (value === undefined) {
+                return undefined;
+            }
+        }
+
+        return value;
     }
 }

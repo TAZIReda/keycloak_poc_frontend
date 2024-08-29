@@ -1,0 +1,30 @@
+{
+    "appConfig": {
+        "appInformation": {
+            "name": "Example app",
+            "version": "1.0.0"
+        },
+        "apiServer": {
+            "basePath": "https://jsonplaceholder.typicode.com"
+        },
+        "apiPaths": {
+            "usersApi": {
+                "basePath": "/posts",
+                "allUsers": {
+                    "path": ""
+                }
+            }
+        },
+        "componentsDefaultOptions": {
+            "paginationOptions": {
+                "page": "page",
+                "size": "size",
+                "sort": "sort",
+                "pageBaseIndex": 0
+            },
+            "timer": {
+                "interval": 2000
+            }
+        }
+    }
+}
