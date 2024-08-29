@@ -1,0 +1,33 @@
+<cds-sidenav
+    *ngIf="sideNavigationEnabled"
+    [rail]="true"
+    [expanded]="expanded"
+    [allowExpansion]="true"
+>
+    <ng-container *ngFor="let navigationItem of navigationItems">
+        <cds-sidenav-item
+            *ngIf="navigationItem.type === 'item'"
+            [route]="navigationItem.route ?? []"
+            [routeExtras]="navigationItem.routeExtras"
+            [active]="router.isActive(navigationItem.href ?? '', false)"
+        >
+            {{ navigationItem.content }}
+        </cds-sidenav-item>
+
+        <cds-sidenav-menu
+            *ngIf="navigationItem.type === 'menu'"
+            [title]="'example'"
+            [expanded]="true"
+        >
+            <ng-template ngFor let-item [ngForOf]="navigationItem.menuItems">
+                <cds-sidenav-item
+                    [route]="item.route ?? []"
+                    [routeExtras]="item.routeExtras"
+                    [active]="router.isActive(item.href, false)"
+                >
+                    {{ item.content }}
+                </cds-sidenav-item>
+            </ng-template>
+        </cds-sidenav-menu>
+    </ng-container>
+</cds-sidenav>

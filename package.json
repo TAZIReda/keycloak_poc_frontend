@@ -24,6 +24,7 @@
         "@carbon/telemetry": "^0.1.0",
         "@carbon/utils-position": "^1.1.4",
         "data-lib": "file:/Users/tarekgacem/Desktop/My_projects/smartest/ui-lib-smartest/data-lib/data-lib-1.1.0.tgz",
+        "lodash": "^4.17.21",
         "ngx-color-picker": "^17.0.0",
         "rxjs": "~7.8.0",
         "tslib": "^2.3.0",

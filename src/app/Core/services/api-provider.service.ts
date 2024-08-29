@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { APIService } from './api.service';
+import { ApiService } from './api.service';
 import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
 })
 export class APIProviderService {
-    constructor(private apiService: APIService) {}
+    constructor(private apiService: ApiService) {}
 
     fetchUserProfile(userId: string): Observable<any> {
         return this.apiService.get(`users/${userId}`);

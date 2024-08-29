@@ -1,18 +1,91 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { MenuItem } from  '../models/menu-item.model';
+import { NavigationEnd, Router } from '@angular/router';
+import { BehaviorSubject, Observable, ReplaySubject, Subscription } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
 })
 export class AppLayoutService {
-    private sidebarVisible = new BehaviorSubject<boolean>(false);
-    sidebarVisible$ = this.sidebarVisible.asObservable();
+    private sideNavigationMenu: BehaviorSubject<MenuItem[]> =
+        new BehaviorSubject<MenuItem[]>([]);
+    public sideNavigationMenuDisabled: Observable<boolean>;
+    public sideNavigationMenuExpanded = new BehaviorSubject(false);
 
-    toggleSidebar(): void {
-        this.sidebarVisible.next(!this.sidebarVisible.value);
+    private sideNavigationMenuDisableSubject = new BehaviorSubject(false);
+
+    private topNavigationMenu: BehaviorSubject<MenuItem[]> =
+        new BehaviorSubject<MenuItem[]>([]);
+    private routeNavigationMenu: MenuItem[];
+    private customTopNavigationMenu = false;
+
+    constructor(private router: Router) {
+        // this.observeRouterNavigations();
+        this.sideNavigationMenuDisabled =
+            this.sideNavigationMenuDisableSubject.asObservable();
     }
 
-    setSidebarVisibility(visible: boolean): void {
-        this.sidebarVisible.next(visible);
+    //#region top navigation menu
+    observeTopNavigationMenu(): Observable<MenuItem[]> {
+        return this.topNavigationMenu.asObservable();
+    }
+
+    setCustomTopNavigationMenu(menu: MenuItem[]) {
+        this.customTopNavigationMenu = true;
+        this.topNavigationMenu.next(menu);
+    }
+
+    unsetCustomTopNavigationMenu() {
+        this.customTopNavigationMenu = false;
+        this.topNavigationMenu.next(this.routeNavigationMenu);
+    }
+    //#endregion
+
+    //#region side navigation menu
+    setSideNavigationMenu(menu: MenuItem[]) {
+        this.sideNavigationMenu.next(menu);
+    }
+
+    observeSideNavigationMenu(): Observable<MenuItem[]> {
+        return this.sideNavigationMenu.asObservable();
+    }
+
+    expandSideNavigationMenu(): void {
+        this.sideNavigationMenuExpanded.next(true);
+    }
+
+    closeSideNavigationMenu(): void {
+        this.sideNavigationMenuExpanded.next(false);
+    }
+
+    enableSideNavigationMenu(): void {
+        this.sideNavigationMenuDisableSubject.next(false);
+    }
+
+    disableSideNavigationMenu(): void {
+        this.sideNavigationMenuDisableSubject.next(true);
+    }
+
+    //#endregion
+
+    private observeRouterNavigations() {
+        this.router.events.subscribe((e) => {
+            if (e instanceof NavigationEnd) {
+                this.onNavigationEnd(e.urlAfterRedirects);
+            }
+        });
+    }
+
+    private onNavigationEnd(url: string) {
+        const sideNavigationMenuItem = this.sideNavigationMenu
+            .asObservable()
+            .subscribe((s) =>
+                s.find(
+                    (i) =>
+                        i.topNavigationMenu &&
+                        i.route &&
+                        url.startsWith(`/${i.route.join('/')}`)
+                )
+            );
     }
 }

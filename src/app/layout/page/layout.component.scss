@@ -1,0 +1,11 @@
+.toast-container {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+::ng-deep .toast-container > * {
+  pointer-events: auto;
+}

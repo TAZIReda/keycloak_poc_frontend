@@ -1,0 +1,93 @@
+<cds-header [route]="['.']" [brand]="brandTemplate">
+
+  <cds-header-navigation>
+    <ng-container *ngFor="let navigationItem of topNavigationMenu">
+      <cds-header-item
+        *ngIf="!navigationItem.items || navigationItem.items.length == 0"
+        [route]="navigationItem.route"
+        [isCurrentPage]="router.isActive(navigationItem.href, true)"
+      >
+        {{ navigationItem.text }}
+      </cds-header-item>
+
+      <cds-header-menu *ngIf="navigationItem.items && navigationItem.items.length > 0" [title]="navigationItem.text">
+        <ng-template ngFor let-item [ngForOf]="navigationItem.items">
+          <cds-header-item [route]="item.route" [isCurrentPage]="router.isActive(item.href, true)">
+            {{ item.text }}
+          </cds-header-item>
+        </ng-template>
+      </cds-header-menu>
+    </ng-container>
+  </cds-header-navigation>
+
+  <cds-header-global>
+    <cds-header-action title="Messages" (selected)="onMessageHeaderActionClick($event)">
+      <svg
+        focusable="false"
+        preserveAspectRatio="xMidYMid meet"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="currentColor"
+        width="20"
+        height="20"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+      >
+        <path
+          d="M17.74,30,16,29l4-7h6a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2H6A2,2,0,0,0,4,8V20a2,2,0,0,0,2,2h9v2H6a4,4,0,0,1-4-4V8A4,4,0,0,1,6,4H26a4,4,0,0,1,4,4V20a4,4,0,0,1-4,4H21.16Z"
+        ></path>
+        <path d="M8 10H24V12H8zM8 16H18V18H8z"></path>
+      </svg>
+    </cds-header-action>
+    <cds-header-action title="Notification" (selected)="onNotificationHeaderActionClick($event)">
+      <svg
+        focusable="false"
+        preserveAspectRatio="xMidYMid meet"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="currentColor"
+        width="20"
+        height="20"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+      >
+        <path
+          d="M28.7,20.3,26,17.6V13A10.07,10.07,0,0,0,17,3V1H15V3A10.15,10.15,0,0,0,6,13v4.6L3.3,20.3A.91.91,0,0,0,3,21v3a.94.94,0,0,0,1,1h7a5,5,0,0,0,10,0h7a.94.94,0,0,0,1-1V21A.91.91,0,0,0,28.7,20.3ZM16,28a3,3,0,0,1-3-3h6A3,3,0,0,1,16,28Zm11-5H5V21.4l2.7-2.7A.91.91,0,0,0,8,18V13a8,8,0,0,1,16,0v5a.91.91,0,0,0,.3.7L27,21.4Z"
+        ></path>
+      </svg>
+    </cds-header-action>
+    <cds-header-action #userProfile title="User profile" (selected)="onUserProfileHeaderActionClick($event)">
+      <svg
+        focusable="false"
+        preserveAspectRatio="xMidYMid meet"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="currentColor"
+        width="20"
+        height="20"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+      >
+        <path
+          d="M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2ZM10,26.38v-2A3.22,3.22,0,0,1,13,21h6a3.22,3.22,0,0,1,3,3.39v2a11.92,11.92,0,0,1-12,0Zm14-1.46v-.61A5.21,5.21,0,0,0,19,19H13a5.2,5.2,0,0,0-5,5.31s0,0,0,0v.59a12,12,0,1,1,16,0Z"
+        ></path>
+        <path d="M16,7a5,5,0,1,0,5,5A5,5,0,0,0,16,7Zm0,8a3,3,0,1,1,3-3A3,3,0,0,1,16,15Z"></path>
+      </svg>
+    </cds-header-action>
+  </cds-header-global>
+</cds-header>
+<ng-template #brandTemplate>
+  <a class="bx--header__name" style="width: 254px" routerLink=".">
+    <svg cdsIcon="carbon" size="32" style="stroke: white; fill: white"></svg> 
+    <span class="bx--header__name--prefix" *ngIf="prefixTitle">{{ prefixTitle }}</span
+    >{{ title }}
+  </a>
+</ng-template>
+
+<cds-panel [expanded]="userProfile.active">
+  <cds-switcher-list-item>A1</cds-switcher-list-item>
+  <cds-switcher-list-item>A2</cds-switcher-list-item>
+</cds-panel>
+<cds-panel [expanded]="apps.active">
+  <cds-switcher-list>
+    <cds-switcher-list-item>B1</cds-switcher-list-item>
+    <cds-switcher-list-item>B2</cds-switcher-list-item>
+  </cds-switcher-list>
+</cds-panel>
