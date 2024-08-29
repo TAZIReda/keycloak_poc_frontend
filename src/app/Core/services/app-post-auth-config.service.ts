@@ -19,9 +19,24 @@ export class AppPostAuthConfigService {
         @Inject(AppLayoutService) private appLayoutService: AppLayoutService
     ) {}
 
-    configure(): any {
-        this.appLayoutService.setCustomTopNavigationMenu(topNavigationMenu);
-        this.appLayoutService.setSideNavigationMenu(sideNavigationMenu);
+    configure(): Promise<boolean> {
+        return new Promise((resolve, reject) => {
+            try {
+                this.appConfiguredSubject$.next(false);
+
+                this.appLayoutService.setCustomTopNavigationMenu(
+                    topNavigationMenu
+                );
+                this.appLayoutService.setSideNavigationMenu(sideNavigationMenu);
+
+                this.appConfiguredSubject$.next(true);
+                resolve(true);
+            } catch (error) {
+                console.error('Error during post-auth configuration:', error);
+                this.appConfiguredSubject$.next(false);
+                reject(error);
+            }
+        });
     }
 
     get appConfiguredSubject(): BehaviorSubject<boolean> {

@@ -1,16 +1,25 @@
 // src/app/Core/services/app-config-service.ts
 import { Injectable } from '@angular/core';
 import { AppConfigModel } from '../models/app-config.model';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
 })
 export class AppConfigService {
-    private config: AppConfigModel = {
-        apiUrl: 'https://api.example.com',
-        apiKey: 'API_KEY',
-    };
     //loadConfig : json config loaded
+    private config: AppConfigModel;
+
+    constructor(private http: HttpClient) {}
+
+    loadConfig(): Observable<void> {
+        return this.http.get<any>('assets/config/env-config/env-config.json').pipe(
+            map((envConfig) => {
+                this.config = {...envConfig };
+            })
+        );
+    }
 
     getConfig(): AppConfigModel {
         return this.config;

@@ -1,4 +1,4 @@
-<cds-header [route]="['.']" [brand]="brandTemplate">
+<cds-header [route]="['.']" [brand]="prefixTitle + title">
 
   <cds-header-navigation>
     <ng-container *ngFor="let navigationItem of topNavigationMenu">
@@ -73,21 +73,8 @@
     </cds-header-action>
   </cds-header-global>
 </cds-header>
-<ng-template #brandTemplate>
-  <a class="bx--header__name" style="width: 254px" routerLink=".">
-    <svg cdsIcon="carbon" size="32" style="stroke: white; fill: white"></svg> 
-    <span class="bx--header__name--prefix" *ngIf="prefixTitle">{{ prefixTitle }}</span
-    >{{ title }}
-  </a>
-</ng-template>
 
 <cds-panel [expanded]="userProfile.active">
   <cds-switcher-list-item>A1</cds-switcher-list-item>
   <cds-switcher-list-item>A2</cds-switcher-list-item>
-</cds-panel>
-<cds-panel [expanded]="apps.active">
-  <cds-switcher-list>
-    <cds-switcher-list-item>B1</cds-switcher-list-item>
-    <cds-switcher-list-item>B2</cds-switcher-list-item>
-  </cds-switcher-list>
 </cds-panel>

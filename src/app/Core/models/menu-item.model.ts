@@ -20,32 +20,32 @@ export interface MenuItem {
 
 export const sideNavigationMenu: MenuItem[] = [
     {
-        text: 'Rout A',
-        route: ['route-a'],
+        text: 'dashboard',
+        route: ['/'],
     },
     {
-        text: 'Rout B',
-        route: ['route-b'],
+        text: 'users',
+        route: ['users'],
     },
 
-    {
-        text: 'Rout C',
-        items: [
-            {
-                text: 'Rout C - 1',
-                route: ['route-c-1'],
-            },
-        ],
-    },
+    // {
+    //     text: 'Rout C',
+    //     items: [
+    //         {
+    //             text: 'Rout C - 1',
+    //             route: ['route-c-1'],
+    //         },
+    //     ],
+    // },
 ];
 
 export const topNavigationMenu: MenuItem[] = [
     {
-        text: 'Apps',
-        route: ['apps'],
+        text: 'Home',
+        route: ['/'],
     },
     {
-        text: 'Profiles',
-        route: ['profiles'],
+        text: 'Users',
+        route: ['users'],
     },
 ];

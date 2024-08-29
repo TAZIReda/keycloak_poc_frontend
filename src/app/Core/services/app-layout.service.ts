@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MenuItem } from  '../models/menu-item.model';
+import { MenuItem } from '../models/menu-item.model';
 import { NavigationEnd, Router } from '@angular/router';
 import { BehaviorSubject, Observable, ReplaySubject, Subscription } from 'rxjs';
 
@@ -20,7 +20,7 @@ export class AppLayoutService {
     private customTopNavigationMenu = false;
 
     constructor(private router: Router) {
-        // this.observeRouterNavigations();
+        this.observeRouterNavigation();
         this.sideNavigationMenuDisabled =
             this.sideNavigationMenuDisableSubject.asObservable();
     }
@@ -68,7 +68,7 @@ export class AppLayoutService {
 
     //#endregion
 
-    private observeRouterNavigations() {
+    private observeRouterNavigation() {
         this.router.events.subscribe((e) => {
             if (e instanceof NavigationEnd) {
                 this.onNavigationEnd(e.urlAfterRedirects);

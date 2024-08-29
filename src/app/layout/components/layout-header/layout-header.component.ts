@@ -14,11 +14,7 @@ import { CommonModule } from '@angular/common';
 })
 export class LayoutHeaderComponent implements OnInit {
     title = name;
-    prefixTitle = 'prefixTitle';
-    apps = {
-        active: true,
-    };
-
+    prefixTitle = 'smartest-';
     /**
      * Emits when the action has been clicked.
      */
@@ -50,9 +46,11 @@ export class LayoutHeaderComponent implements OnInit {
         items?: { route: string[]; text: string; href: string }[];
     } {
         const href = i.route ? `/${i.route.join('/')}` : i.href;
-
-        let items: { route: string[]; text: string; href: string }[];
-        items = i.items.map((j: any) => this.formateItem(j));
+    
+        let items: { route: string[]; text: string; href: string }[] = []; // Initialize items with an empty array
+        if (i.items) {
+            items = i.items.map((j: any) => this.formateItem(j));
+        }
         return {
             text: i.text,
             route: i.route,

@@ -7,11 +7,13 @@ import { LayoutComponent } from './layout/page/layout.component';
 export const routes = [
     {
         path: '',
-        component: MainComponent,
-        // component: LayoutComponent,
-        children: [{ path: 'users', component: UsersTableComponent }],
+        // component: MainComponent,
+        component: LayoutComponent,
+        children: [
+            { path: 'users', component: UsersTableComponent },
+            { path: 'error/:type', component: ErrorRedirectionComponent },
+        ],
     },
-    { path: 'auth/login', component: LoginComponent },
-    { path: 'error/:type', component: ErrorRedirectionComponent },
     { path: '**', redirectTo: '/error/404' },
+    { path: 'auth/login', component: LoginComponent },
 ];
