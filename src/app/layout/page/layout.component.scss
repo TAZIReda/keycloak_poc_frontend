@@ -9,19 +9,3 @@
 ::ng-deep .toast-container > * {
   pointer-events: auto;
 }
-
-::ng-deep .cds--header {
-  background-color: black !important;
-  color: white !important;
-}
-
-::ng-deep a.cds--header__name,
-a.cds--header__name:hover {
-  color: white !important;
-}
-
-
-::ng-deep .cds--header__menu-trigger > svg,
-.cds--header__menu-trigger > svg:hover {
-  fill: white !important;
-}
