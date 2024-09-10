@@ -1,8 +1,8 @@
 <cds-sidenav
-    *ngIf="sideNavigationEnabled"
     [rail]="true"
     [expanded]="expanded"
     [allowExpansion]="true"
+    class="cds--side-nav--position"
 >
     <ng-container *ngFor="let navigationItem of navigationItems">
         <cds-sidenav-item

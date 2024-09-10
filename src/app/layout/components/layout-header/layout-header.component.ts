@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
 })
 export class LayoutHeaderComponent implements OnInit {
     title = name;
-    prefixTitle = 'smartest-';
+    prefixTitle = '';
     /**
      * Emits when the action has been clicked.
      */

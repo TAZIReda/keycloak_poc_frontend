@@ -5,4 +5,67 @@
 
 @use "@carbon/grid";
 
+/////////////////
 
+
+
+
+.cds--side-nav__footer {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 3rem;
+  flex: 0 0 3rem;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.cds--side-nav__toggle {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  display: inline-block;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  padding-left: 1rem;
+  text-align: left;
+  -webkit-transition: outline 110ms;
+  transition: outline 110ms;
+}
+
+.cds--side-nav__toggle::-moz-focus-inner {
+  border: 0;
+}
+
+.cds--side-nav__toggle:focus {
+  outline: 2px solid #0f62fe;
+  outline-offset: -2px;
+}
+
+
+.cds--side-nav__items{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cds--side-nav__items > :first-child {
+  flex: 1 1 0%;
+  padding: 1rem 0 0;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.cds--side-nav--position{
+  top: 3rem;
+  border-right: 1px solid #e0e0e0;
+}
+
+
+
+
+/////////////////////

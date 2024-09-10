@@ -1,4 +1,5 @@
 <app-layout-header></app-layout-header>
+<app-layout-sidenav *ngIf="sideNavigationEnabled"></app-layout-sidenav>
 <div class="bx--content container container--g10">
     <div class="toast-container"></div>
     <div *ngIf="!loading" style="height: 100%">
