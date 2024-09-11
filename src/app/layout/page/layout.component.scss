@@ -1,3 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.container {
+  flex: 1;
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
 .toast-container {
   position: absolute;
   top: -8px;
@@ -8,4 +20,12 @@
 
 ::ng-deep .toast-container > * {
   pointer-events: auto;
+}
+
+.bx--content {
+  background-color: var(--layer);
+}
+
+cds-inline-loading {
+  color: var(--text-primary);
 }
