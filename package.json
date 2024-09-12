@@ -24,6 +24,8 @@
         "@carbon/styles": "^1.57.0",
         "@carbon/telemetry": "^0.1.0",
         "@carbon/utils-position": "^1.1.4",
+        "keycloak-angular": "^15.3.0",
+        "keycloak-js": "^25.0.5",
         "lodash": "^4.17.21",
         "ngx-color-picker": "^17.0.0",
         "rxjs": "~7.8.0",

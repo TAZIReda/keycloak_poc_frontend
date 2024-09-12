@@ -1,0 +1,52 @@
+// src/app/auth/auth.facade.ts
+import { Injectable } from '@angular/core';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { User } from './models/user.model';
+import { AuthToken } from './models/auth-token.model';
+import { AuthStrategy } from './auth.strategy';
+
+@Injectable({
+    providedIn: 'root',
+})
+export class AuthFacade {
+    private currentUserSubject = new BehaviorSubject<User | null>(null);
+    currentUser$ = this.currentUserSubject.asObservable();
+
+    private isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
+    isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
+
+    constructor(private authStrategy: AuthStrategy) {
+        this.checkAuthStatus();
+    }
+
+    login(username: string, password: string): Observable<AuthToken> {
+        return this.authStrategy
+            .login(username, password)
+            .pipe(tap(() => this.checkAuthStatus()));
+    }
+
+    logout(): Observable<void> {
+        return this.authStrategy.logout().pipe(
+            tap(() => {
+                this.currentUserSubject.next(null);
+                this.isAuthenticatedSubject.next(false);
+            })
+        );
+    }
+
+    refreshToken(): Observable<AuthToken> {
+        return this.authStrategy.refreshToken();
+    }
+
+    private checkAuthStatus() {
+        this.authStrategy.isAuthenticated().subscribe((isAuthenticated) => {
+            this.isAuthenticatedSubject.next(isAuthenticated);
+            if (isAuthenticated) {
+                this.authStrategy.getCurrentUser().subscribe((user) => {
+                    this.currentUserSubject.next(user);
+                });
+            }
+        });
+    }
+}
