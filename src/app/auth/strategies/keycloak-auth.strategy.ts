@@ -15,22 +15,30 @@ export class KeycloakAuthStrategy extends AuthStrategy {
         super();
     }
 
+    private credentialsKey = 'user_credentials';
+    private tokenKey = 'auth_token';
+
     login(username: string, password: string): Observable<AuthToken> {
         console.log('login using Keycloak strategy');
         console.log(username, password);
         return from(this.keycloakService.login()).pipe(
-            map(() => ({
-                accessToken:
-                    this.keycloakService.getKeycloakInstance().token ?? '',
-                refreshToken:
-                    this.keycloakService.getKeycloakInstance().refreshToken ??
-                    '',
-                expiresIn: 300, // example value
-            }))
+            map(() => {
+                const token = this.keycloakService.getKeycloakInstance().token ?? '';
+                const refreshToken = this.keycloakService.getKeycloakInstance().refreshToken ?? '';
+                this.saveToken(token);
+                this.saveCredentials({ username, password });
+                return {
+                    accessToken: token,
+                    refreshToken: refreshToken,
+                    expiresIn: 300, // example value
+                };
+            })
         );
     }
 
     logout(): Observable<void> {
+        this.clearToken();
+        this.clearCredentials();
         return from(this.keycloakService.logout());
     }
 
@@ -74,5 +82,30 @@ export class KeycloakAuthStrategy extends AuthStrategy {
         }
 
         return request;
+    }
+
+    saveCredentials(credentials: { username: string; password: string }): void {
+        localStorage.setItem(this.credentialsKey, JSON.stringify(credentials));
+    }
+
+    getCredentials(): { username: string; password: string } | null {
+        const credentials = localStorage.getItem(this.credentialsKey);
+        return credentials ? JSON.parse(credentials) : null;
+    }
+
+    clearCredentials(): void {
+        localStorage.removeItem(this.credentialsKey);
+    }
+
+    saveToken(token: string): void {
+        localStorage.setItem(this.tokenKey, token);
+    }
+
+    getToken(): string | null {
+        return localStorage.getItem(this.tokenKey);
+    }
+
+    clearToken(): void {
+        localStorage.removeItem(this.tokenKey);
     }
 }

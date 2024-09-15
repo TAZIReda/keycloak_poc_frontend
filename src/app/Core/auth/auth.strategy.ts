@@ -10,4 +10,10 @@ export abstract class AuthStrategy {
   abstract getCurrentUser(): Observable<User | null>;
   abstract isAuthenticated(): Observable<boolean>;
   abstract addAuthHeader(request: HttpRequest<any>): HttpRequest<any>;
+  abstract saveCredentials(credentials: { username: string; password: string }): void;
+  abstract getCredentials(): { username: string; password: string } | null;
+  abstract clearCredentials(): void;
+  abstract saveToken(token: string): void;
+  abstract getToken(): string | null;
+  abstract clearToken(): void;
 }

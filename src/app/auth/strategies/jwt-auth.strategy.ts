@@ -10,6 +10,9 @@ import { User } from '../../core/auth/models/user.model';
     providedIn: 'root',
 })
 export class JwtAuthStrategy extends AuthStrategy {
+    private credentialsKey = 'user_credentials';
+    private tokenKey = 'auth_token';
+
     constructor(private http: HttpClient) {
         super();
     }
@@ -20,14 +23,16 @@ export class JwtAuthStrategy extends AuthStrategy {
         return this.http
             .post<AuthToken>('/api/login', { username, password })
             .pipe(
-                tap((token) =>
-                    localStorage.setItem('auth_token', token.accessToken)
-                )
+                tap((token) => {
+                    this.saveToken(token.accessToken);
+                    this.saveCredentials({ username, password });
+                })
             );
     }
 
     logout(): Observable<void> {
-        localStorage.removeItem('auth_token');
+        this.clearToken();
+        this.clearCredentials();
         return of(void 0);
     }
 
@@ -54,5 +59,30 @@ export class JwtAuthStrategy extends AuthStrategy {
             });
         }
         return request;
+    }
+
+    saveCredentials(credentials: { username: string; password: string }): void {
+        localStorage.setItem(this.credentialsKey, JSON.stringify(credentials));
+    }
+
+    getCredentials(): { username: string; password: string } | null {
+        const credentials = localStorage.getItem(this.credentialsKey);
+        return credentials ? JSON.parse(credentials) : null;
+    }
+
+    clearCredentials(): void {
+        localStorage.removeItem(this.credentialsKey);
+    }
+
+    saveToken(token: string): void {
+        localStorage.setItem(this.tokenKey, token);
+    }
+
+    getToken(): string | null {
+        return localStorage.getItem(this.tokenKey);
+    }
+
+    clearToken(): void {
+        localStorage.removeItem(this.tokenKey);
     }
 }

@@ -49,4 +49,28 @@ export class AuthFacade {
             }
         });
     }
+
+    saveCredentials(credentials: { username: string; password: string }): void {
+        this.authStrategy.saveCredentials(credentials);
+    }
+
+    getCredentials(): { username: string; password: string } | null {
+        return this.authStrategy.getCredentials();
+    }
+
+    clearCredentials(): void {
+        this.authStrategy.clearCredentials();
+    }
+
+    saveToken(token: string): void {
+        this.authStrategy.saveToken(token);
+    }
+
+    getToken(): string | null {
+        return this.authStrategy.getToken();
+    }
+
+    clearToken(): void {
+        this.authStrategy.clearToken();
+    }
 }
