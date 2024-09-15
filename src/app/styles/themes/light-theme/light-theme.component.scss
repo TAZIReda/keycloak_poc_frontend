@@ -1,0 +1,15 @@
+@use "@carbon/styles/scss/theme" as *;
+@use "@carbon/styles/scss/themes";
+
+:root[theme="light"] {
+    @include theme(themes.$white);
+
+    // Define custom properties
+    --background: #{$background};
+    --text-primary: #{$text-primary};
+    --text-secondary: #{$text-secondary};
+    --interactive: #{$interactive};
+    --focus: #{$focus};
+    --border-subtle: #{$border-subtle};
+    --layer: #{$layer};
+}
