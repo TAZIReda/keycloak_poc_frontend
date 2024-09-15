@@ -9,8 +9,10 @@ import { AuthFactory } from './core/auth/auth.factory';
 import { AuthStrategy } from './core/auth/auth.strategy';
 import { KeycloakService } from 'keycloak-angular';
 import { AuthFacade } from './core/auth/auth.facade';
+import { KeycloakAuthStrategy } from './auth/strategies/keycloak-auth.strategy';
 
 function initializeKeycloak(keycloak: KeycloakService) {
+    console.log('initializeKeycloak');
     return () =>
         keycloak.init({
             config: {
@@ -32,17 +34,21 @@ export const appConfig: ApplicationConfig = {
         provideRouter(routes),
         KeycloakService,
         { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
-        // {
-        //     provide: APP_INITIALIZER,
-        //     useFactory: initializeKeycloak,
-        //     multi: true,
-        //     deps: [KeycloakService],
-        // },
         {
             provide: AuthStrategy,
             useFactory: (authFactory: AuthFactory) =>
                 authFactory.createAuthStrategy('keycloak'),
             deps: [AuthFactory],
+        },
+        {
+            provide: APP_INITIALIZER,
+            useFactory: (authStrategy: AuthStrategy, keycloak: KeycloakService) => {
+                return authStrategy instanceof KeycloakAuthStrategy
+                    ? initializeKeycloak(keycloak)
+                    : () => Promise.resolve();
+            },
+            multi: true,
+            deps: [AuthStrategy, KeycloakService],
         },
         {
             provide: APP_INITIALIZER,
