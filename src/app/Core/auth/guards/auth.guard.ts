@@ -7,13 +7,13 @@ import {
 } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AuthStrategy } from '../auth.strategy';
+import { AuthFacade } from '../auth.facade';
 
 @Injectable({
     providedIn: 'root',
 })
 export class AuthGuard {
-    constructor(private authStrategy: AuthStrategy, private router: Router) {}
+    constructor(private authFacade: AuthFacade, private router: Router) {}
 
     canActivate(
         route: ActivatedRouteSnapshot,
@@ -23,12 +23,12 @@ export class AuthGuard {
         | Promise<boolean | UrlTree>
         | boolean
         | UrlTree {
-        return this.authStrategy.isAuthenticated().pipe(
+        return this.authFacade.isAuthenticated$.pipe(
             map((isAuthenticated) => {
                 if (isAuthenticated) {
                     return true;
                 } else {
-                    return this.router.createUrlTree(['/login']);
+                    return this.router.createUrlTree(['/auth/login']);
                 }
             })
         );

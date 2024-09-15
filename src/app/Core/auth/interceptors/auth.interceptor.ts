@@ -9,18 +9,18 @@ import {
 import { Observable, throwError } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { AuthStrategy } from '../auth.strategy';
+import { AuthFacade } from '../auth.facade';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-    constructor(private authStrategy: AuthStrategy, private router: Router) {}
+    constructor(private authFacade: AuthFacade, private router: Router) {}
 
     intercept(
         request: HttpRequest<any>,
         next: HttpHandler
     ): Observable<HttpEvent<any>> {
         // Add auth header
-        request = this.authStrategy.addAuthHeader(request);
+        request = this.authFacade.addAuthHeader(request);
 
         return next.handle(request).pipe(
             catchError((error: HttpErrorResponse) => {
@@ -36,9 +36,9 @@ export class AuthInterceptor implements HttpInterceptor {
         request: HttpRequest<any>,
         next: HttpHandler
     ): Observable<HttpEvent<any>> {
-        return this.authStrategy.refreshToken().pipe(
+        return this.authFacade.refreshToken().pipe(
             switchMap(() => {
-                request = this.authStrategy.addAuthHeader(request);
+                request = this.authFacade.addAuthHeader(request);
                 return next.handle(request);
             }),
             catchError(() => {

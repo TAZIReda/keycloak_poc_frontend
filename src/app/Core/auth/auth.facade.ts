@@ -5,6 +5,7 @@ import { tap } from 'rxjs/operators';
 import { User } from './models/user.model';
 import { AuthToken } from './models/auth-token.model';
 import { AuthStrategy } from './auth.strategy';
+import { HttpRequest } from '@angular/common/http';
 
 @Injectable({
     providedIn: 'root',
@@ -72,5 +73,9 @@ export class AuthFacade {
 
     clearToken(): void {
         this.authStrategy.clearToken();
+    }
+
+    addAuthHeader(request: HttpRequest<any>): HttpRequest<any> {
+        return this.authStrategy.addAuthHeader(request);
     }
 }

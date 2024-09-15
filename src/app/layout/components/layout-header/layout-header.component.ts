@@ -5,6 +5,7 @@ import { name } from '../../../../../package.json';
 import { HeaderModule, PanelModule } from 'ui-components-lib';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../../core/services/theme.service';
+import { AuthFacade } from '../../../core/auth/auth.facade';
 
 @Component({
     selector: 'app-layout-header',
@@ -32,7 +33,8 @@ export class LayoutHeaderComponent implements OnInit {
     constructor(
         appLayoutService: AppLayoutService,
         public router: Router,
-        private themeService: ThemeService
+        private themeService: ThemeService,
+        public authFacade: AuthFacade
     ) {
         appLayoutService.observeTopNavigationMenu().subscribe((menu) => {
             this.topNavigationMenu = menu
@@ -79,5 +81,11 @@ export class LayoutHeaderComponent implements OnInit {
 
     toggleTheme() {
         this.themeService.toggleTheme();
+    }
+
+    logout() {
+        this.authFacade.logout().subscribe(() => {
+            // Handle post-logout actions if needed
+        });
     }
 }

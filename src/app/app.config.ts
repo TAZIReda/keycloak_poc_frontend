@@ -8,6 +8,7 @@ import { AppPostAuthConfigService } from './core/services/app-post-auth-config.s
 import { AuthFactory } from './core/auth/auth.factory';
 import { AuthStrategy } from './core/auth/auth.strategy';
 import { KeycloakService } from 'keycloak-angular';
+import { AuthFacade } from './core/auth/auth.facade';
 
 function initializeKeycloak(keycloak: KeycloakService) {
     return () =>
@@ -58,5 +59,6 @@ export const appConfig: ApplicationConfig = {
             deps: [AppPostAuthConfigService],
             multi: true,
         },
+        AuthFacade,
     ],
 };
