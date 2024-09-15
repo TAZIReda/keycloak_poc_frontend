@@ -23,7 +23,33 @@
 }
 
 .bx--content {
+  margin-top: 3rem;
+  /*padding-top: 16px;*/
   background-color: var(--layer);
+  // -webkit-transform: translate3d(0, 0, 0);
+  // transform: translate3d(0, 0, 0);
+  will-change: margin-left;
+  height: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+app-layout-sidenav:has(.cds--side-nav) ~ .bx--content {
+  margin-left: 3rem;
+  width: calc(100% - 3rem);
+}
+
+app-layout-sidenav:has(.cds--side-nav.cds--side-nav--expanded) ~ .bx--content {
+  margin-left: 16rem;
+  width: calc(100% - 16rem);
+}
+
+.container--g10 {
+  background-color: var(--cds-layer-01);
+  color: var(--cds-text-01);
 }
 
 cds-inline-loading {
