@@ -35,6 +35,13 @@ export const appConfig: ApplicationConfig = {
         KeycloakService,
         { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
         {
+            provide: APP_INITIALIZER,
+            useFactory: (configService: AppConfigService) => () =>
+                configService.loadConfig(),
+            deps: [AppConfigService],
+            multi: true,
+        },
+        {
             provide: AuthStrategy,
             useFactory: (authFactory: AuthFactory) =>
                 authFactory.createAuthStrategy('keycloak'),
@@ -50,21 +57,14 @@ export const appConfig: ApplicationConfig = {
             multi: true,
             deps: [AuthStrategy, KeycloakService],
         },
-        {
-            provide: APP_INITIALIZER,
-            useFactory: (configService: AppConfigService) => () =>
-                configService.loadConfig(),
-            deps: [AppConfigService],
-            multi: true,
-        },
+        AuthFacade,
         {
             provide: APP_INITIALIZER,
             useFactory:
-                (postAuthConfigService: AppPostAuthConfigService) => () =>
-                    postAuthConfigService.configure(),
+            (postAuthConfigService: AppPostAuthConfigService) => () =>
+                postAuthConfigService.configure(),
             deps: [AppPostAuthConfigService],
             multi: true,
         },
-        AuthFacade,
     ],
 };
