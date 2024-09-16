@@ -23,6 +23,8 @@ import { UsersTableComponent } from '../features/users/users-table.component';
                 display: flex;
                 flex-direction: column;
                 height: 100vh;
+                background-color: var(--background);
+                color: var(--text-primary);
             }
             .content {
                 display: flex;
@@ -31,6 +33,7 @@ import { UsersTableComponent } from '../features/users/users-table.component';
             main {
                 flex: 1;
                 padding: 1rem;
+                background-color: var(--layer);
             }
         `,
     ],

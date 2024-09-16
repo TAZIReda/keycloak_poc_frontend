@@ -4,6 +4,8 @@ import { AppLayoutService } from '../../../core/services/app-layout.service';
 import { name } from '../../../../../package.json';
 import { HeaderModule, PanelModule } from 'ui-components-lib';
 import { CommonModule } from '@angular/common';
+import { ThemeService } from '../../../core/services/theme.service';
+import { AuthFacade } from '../../../core/auth/auth.facade';
 
 @Component({
     selector: 'app-layout-header',
@@ -28,7 +30,12 @@ export class LayoutHeaderComponent implements OnInit {
         items?: { route: string[]; text: string; href: string }[];
     }[] = [];
 
-    constructor(appLayoutService: AppLayoutService, public router: Router) {
+    constructor(
+        appLayoutService: AppLayoutService,
+        public router: Router,
+        private themeService: ThemeService,
+        public authFacade: AuthFacade
+    ) {
         appLayoutService.observeTopNavigationMenu().subscribe((menu) => {
             this.topNavigationMenu = menu
                 ? menu.map((i) => this.formateItem(i))
@@ -70,5 +77,15 @@ export class LayoutHeaderComponent implements OnInit {
 
     onUserProfileHeaderActionClick(active) {
         console.log('onMessageHeaderActionClick', active);
+    }
+
+    toggleTheme() {
+        this.themeService.toggleTheme();
+    }
+
+    logout() {
+        this.authFacade.logout().subscribe(() => {
+            // Handle post-logout actions if needed
+        });
     }
 }

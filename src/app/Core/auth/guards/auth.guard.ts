@@ -1,18 +1,36 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
-import { AuthService } from '../auth.service';
+import {
+    ActivatedRouteSnapshot,
+    RouterStateSnapshot,
+    UrlTree,
+    Router,
+} from '@angular/router';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { AuthFacade } from '../auth.facade';
 
 @Injectable({
     providedIn: 'root',
 })
-export class AuthGuard implements CanActivate {
-    constructor(private authService: AuthService, private router: Router) {}
+export class AuthGuard {
+    constructor(private authFacade: AuthFacade, private router: Router) {}
 
-    canActivate(): boolean {
-        if (!this.authService.isAuthenticated()) {
-            this.router.navigate(['/auth/login']);
-            return false;
-        }
-        return true;
+    canActivate(
+        route: ActivatedRouteSnapshot,
+        state: RouterStateSnapshot
+    ):
+        | Observable<boolean | UrlTree>
+        | Promise<boolean | UrlTree>
+        | boolean
+        | UrlTree {
+        return this.authFacade.isAuthenticated$.pipe(
+            map((isAuthenticated) => {
+                if (isAuthenticated) {
+                    return true;
+                } else {
+                    return this.router.createUrlTree(['/auth/login']);
+                }
+            })
+        );
     }
 }

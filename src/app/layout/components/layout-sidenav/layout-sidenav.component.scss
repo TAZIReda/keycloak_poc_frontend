@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+cds-sidenav {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border-subtle);
+}
+
+cds-sidenav-item {
+  color: var(--text-secondary);
+
+  &:hover, &.active {
+    background-color: var(--interactive);
+    color: var(--text-primary);
+  }
+}
+
+cds-sidenav-menu {
+  color: var(--text-primary);
+}

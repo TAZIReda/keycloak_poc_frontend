@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../core/auth/auth.service';
 import { FormsModule } from '@angular/forms';
+import { AuthFacade } from '../core/auth/auth.facade';
 
 @Component({
     selector: 'app-login',
@@ -29,14 +29,17 @@ export class LoginComponent {
     username = '';
     password = '';
 
-    constructor(private authService: AuthService, private router: Router) {}
+    constructor(private authFacade: AuthFacade, private router: Router) {}
 
     login(username: string, password: string) {
-        console.log('login', this.username, this.password);
-        if (this.authService.login(username, password)) {
-            this.router.navigate(['/']);
-        } else {
-            alert('Login failed');
-        }
+        this.authFacade.login(username, password).subscribe(
+            () => {
+                this.router.navigate(['/']);
+            },
+            (error) => {
+                console.error('Login failed', error);
+                alert('Login failed');
+            }
+        );
     }
 }
