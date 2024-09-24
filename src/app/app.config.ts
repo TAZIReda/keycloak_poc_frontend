@@ -44,7 +44,7 @@ export const appConfig: ApplicationConfig = {
         {
             provide: AuthStrategy,
             useFactory: (authFactory: AuthFactory) =>
-                authFactory.createAuthStrategy('keycloak'),
+                authFactory.createAuthStrategy('jwt'),
             deps: [AuthFactory],
         },
         {
