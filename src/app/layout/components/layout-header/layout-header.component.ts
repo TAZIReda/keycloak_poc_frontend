@@ -79,8 +79,17 @@ export class LayoutHeaderComponent implements OnInit {
         console.log('onMessageHeaderActionClick', active);
     }
 
-    toggleTheme() {
-        this.themeService.toggleTheme();
+    setTheme(event: Event): void {
+        const select = event.target as HTMLSelectElement;
+        if (
+            select &&
+            select.value &&
+            ['light', 'dark', 'starter'].includes(select.value)
+        ) {
+            this.themeService.setTheme(
+                select.value as 'light' | 'dark' | 'starter'
+            );
+        }
     }
 
     logout() {

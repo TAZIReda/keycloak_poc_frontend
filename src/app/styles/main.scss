@@ -8,6 +8,7 @@
 
 @use "./themes/light-theme/light-theme.component.scss";
 @use "./themes/dark-theme/dark-theme.component.scss";
+@use "./themes/starter-theme/starter-theme.component.scss";
 
 body {
     background-color: var(--background);

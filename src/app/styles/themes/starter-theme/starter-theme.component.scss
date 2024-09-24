@@ -1,0 +1,78 @@
+// *********************** using carbon theme vars ***********************
+// @use "@carbon/styles/scss/theme" as *;
+// @use "@carbon/styles/scss/themes";
+
+// :root[theme="starter"] {
+//     cds-header {
+//         @include theme(themes.$g100);
+//         --background: #{$background};
+//         --text-primary: #{$text-primary};
+//         --text-secondary: #{$text-secondary};
+//         --interactive: #{$interactive};
+//         --focus: #{$focus};
+//         --border-subtle: #{$border-subtle};
+//         --layer: #{$layer};
+//     }
+
+//     cds-sidenav, .bx--content {
+//         @include theme(themes.$white);
+//         --background: #{$background};
+//         --text-primary: #{$text-primary};
+//         --text-secondary: #{$text-secondary};
+//         --interactive: #{$interactive};
+//         --focus: #{$focus};
+//         --border-subtle: #{$border-subtle};
+//         --layer: #{$layer};
+//     }
+// }
+
+
+// *********************** using cutom vars ***********************
+
+@use "@carbon/styles/scss/theme" as *;
+@use "@carbon/styles/scss/themes";
+
+
+$header-theme: (
+  background: #1a1a1a,
+  text-primary: #ffffff,
+  text-secondary: #cccccc,
+  interactive: #0f62fe,
+  focus: #ffffff,
+  border-subtle: #565656,
+  layer: #262626
+);
+
+$sidenav-theme: (
+  background: #ffffff,
+  text-primary: #000000,
+  text-secondary: #5a5a5a,
+  interactive: #0f62fe,
+  focus: #000000,
+  border-subtle: #e0e0e0,
+  layer: #fafafa
+);
+
+:root[theme="starter"] {
+    cds-header {
+        @include theme($header-theme);
+        --background: #{map-get($header-theme, background)};
+        --text-primary: #{map-get($header-theme, text-primary)};
+        --text-secondary: #{map-get($header-theme, text-secondary)};
+        --interactive: #{map-get($header-theme, interactive)};
+        --focus: #{map-get($header-theme, focus)};
+        --border-subtle: #{map-get($header-theme, border-subtle)};
+        --layer: #{map-get($header-theme, layer)};
+    }
+
+    cds-sidenav, .bx--content {
+        @include theme($sidenav-theme);
+        --background: #{map-get($sidenav-theme, background)};
+        --text-primary: #{map-get($sidenav-theme, text-primary)};
+        --text-secondary: #{map-get($sidenav-theme, text-secondary)};
+        --interactive: #{map-get($sidenav-theme, interactive)};
+        --focus: #{map-get($sidenav-theme, focus)};
+        --border-subtle: #{map-get($sidenav-theme, border-subtle)};
+        --layer: #{map-get($sidenav-theme, layer)};
+    }
+}
