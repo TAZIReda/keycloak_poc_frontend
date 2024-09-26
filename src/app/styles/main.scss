@@ -10,6 +10,7 @@
 @use "./themes/dark-theme/dark-theme.component.scss";
 @use "./themes/starter-theme/starter-theme.component.scss";
 
+@use 'ui-components-lib/src/assets/styles/grid-styles.scss';
 // body {
 //     background-color: var(--background);
 //     color: var(--text-primary);
@@ -40,6 +41,30 @@
 // }
 
 /////////////////
+/// 
+/// 
+
+body {
+    font-weight: 400;
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  
+    background: #f4f4f4;
+  }
+  
+  code {
+    font-family: "IBM Plex Mono", "Menlo", "DejaVu Sans Mono", "Bitstream Vera Sans Mono", Courier, monospace;
+  }
+  
+  strong {
+    font-weight: 600;
+  }
+
+  .main-content-container {
+    padding: 16px 24px;
+}
 
 .cds--side-nav__footer {
     -webkit-box-flex: 0;
@@ -92,5 +117,14 @@
     top: 3rem;
     border-right: 1px solid #e0e0e0;
 }
+
+.bx--page-header .bx--row{
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+
+
+
 
 /////////////////////

@@ -75,4 +75,33 @@ $sidenav-theme: (
         --border-subtle: #{map-get($sidenav-theme, border-subtle)};
         --layer: #{map-get($sidenav-theme, layer)};
     }
+
+    cds-panel, cds-header-action {
+      @include theme($header-theme);
+      --background: #{map-get($header-theme, background)};
+      --text-primary: #{map-get($header-theme, text-primary)};
+      --text-secondary: #{map-get($header-theme, text-secondary)};
+      --interactive: #{map-get($header-theme, interactive)};
+      --focus: #{map-get($header-theme, focus)};
+      --border-subtle: #{map-get($header-theme, border-subtle)};
+      --layer: #{map-get($header-theme, layer)};
+      
+    --cds-layer-01: #262626;
+    --cds-layer-accent-01: #393939;
+    --cds-layer-accent-active-01: #6f6f6f;
+    --cds-layer-accent-hover-01: #474747;
+    --cds-layer-active-01: #525252;
+    --cds-layer-hover-01: #333333;
+    --cds-layer-selected-01: #393939;
+    --cds-layer-selected-disabled: #a8a8a8;
+    --cds-layer-selected-hover-01: #474747;
+    --cds-layer-selected-inverse: #f4f4f4;
+    --cds-icon-secondary: #c6c6c6;
+    --cds-icon-primary: #f4f4f4;
+    --cds-border-subtle: #393939;
+    --cds-border-subtle-selected: 
+  }
+
+   --page-header-background-color: #fff
+  
 }
