@@ -1,32 +1,58 @@
 :host {
-  display: block;
+    display: block;
 }
 
 cds-header {
-  background-color: var(--background);
-  color: var(--text-primary);
+    background-color: var(--background);
+    color: var(--text-primary);
+    // color: var(--text-primary, #000000);          // Default to black if --text-primary is not set
 }
 
 cds-header-name {
-  color: var(--text-primary);
+    color: var(--text-primary);
 }
 
 cds-header-nav {
-  color: var(--text-secondary);
+    color: var(--text-secondary);
 }
 
 cds-header-menu-item {
-  color: var(--text-secondary);
+    color: var(--text-secondary);
 
-  &:hover {
-    background-color: var(--interactive);
-  }
+    &:hover {
+        background-color: var(--interactive);
+    }
 }
 
 cds-header-action {
-  color: var(--text-primary);
+    color: var(--text-primary);
 
-  &:hover {
-    background-color: var(--interactive);
-  }
+    &:hover {
+        background-color: var(--interactive);
+    }
+}
+
+select {
+    color: var(--text-primary);
+    border: none;
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
+    padding: 0.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    position: relative;
+
+    &:hover {
+        background-color: var(--interactive);
+        border: none;
+    }
+}
+
+
+select option {
+    background-color: #ffffff;
+    color: var(--text-primary);
+    cursor: pointer;
 }

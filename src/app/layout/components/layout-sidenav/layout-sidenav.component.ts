@@ -15,6 +15,8 @@ import { CommonModule } from '@angular/common';
 export class LayoutSideNavComponent implements OnInit {
     expanded = true;
     sideNavigationEnabled: boolean;
+    contextLabelVisible = true;
+    contextLabelText = 'Edit me';
 
     private _navigationItems: NavigationItem[];
     constructor(
@@ -61,5 +63,15 @@ export class LayoutSideNavComponent implements OnInit {
 
     get navigationItems(): NavigationItem[] {
         return this._navigationItems;
+    }
+
+    toggleContextLabel() {
+        this.contextLabelVisible = !this.contextLabelVisible;
+    }
+
+    editContextLabel(newText: Event) {
+        if (newText.target) {
+            this.contextLabelText = (newText.target as HTMLInputElement).value;
+        }
     }
 }
