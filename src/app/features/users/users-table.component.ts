@@ -12,6 +12,8 @@ import {
     NFormsModule,
     ModalModule,
     PaginationModule,
+    PageHeaderModule,
+    
 } from 'ui-components-lib';
 import { PaginationProperties } from 'ui-components-lib/lib/components/table/table.component';
 import { lastValueFrom } from 'rxjs';
@@ -30,6 +32,7 @@ import { ApiService } from '../../core/services/api.service';
         NFormsModule,
         ModalModule,
         PaginationModule,
+        PageHeaderModule
     ],
 })
 export class UsersTableComponent {
@@ -40,22 +43,25 @@ export class UsersTableComponent {
     sortable = true;
     isDataGrid = true;
     showFilter = true;
-    allowAdding = true;
+    allowAdding = false;
     allowUpdating = true;
     allowDeleting = true;
     stickyHeader = false;
     skeleton = false;
     allowExportSelectedData = true;
-    exportEnabled = true;
+    exportEnabled = false;
     model = new TableModel();
 
     enablePagination = true;
     paginationProperties: PaginationProperties = {
-        pageLength: 10,
+        pageLength: 12,
     };
 
     filter1 = '';
 
+    breadcrumbItems = [
+        { content: 'Home', route: ['/'] }
+    ]
     constructor(
         private httpClient: HttpClient,
         private apiProviderService: ApiProviderService,

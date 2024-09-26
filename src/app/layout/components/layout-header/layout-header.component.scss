@@ -43,6 +43,7 @@ select {
     -webkit-appearance: none;
     -moz-appearance: none;
     position: relative;
+    background-color: var(--background);
 
     &:hover {
         background-color: var(--interactive);
@@ -52,7 +53,7 @@ select {
 
 
 select option {
-    background-color: #ffffff;
+    background-color: var(--background);
     color: var(--text-primary);
     cursor: pointer;
 }

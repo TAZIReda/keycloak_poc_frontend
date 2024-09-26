@@ -19,6 +19,12 @@ export class AppLayoutService {
     private routeNavigationMenu: MenuItem[];
     private customTopNavigationMenu = false;
 
+    private contextLabelVisibilitySbj = new BehaviorSubject(false);
+    public contextLabelVisibility = this.contextLabelVisibilitySbj.asObservable();
+    private contextLabelValueSbj = new BehaviorSubject('Context');
+    public contextLabelValue = this.contextLabelValueSbj.asObservable();
+
+
     constructor(private router: Router) {
         this.observeRouterNavigation();
         this.sideNavigationMenuDisabled =
@@ -64,6 +70,14 @@ export class AppLayoutService {
 
     disableSideNavigationMenu(): void {
         this.sideNavigationMenuDisableSubject.next(true);
+    }
+
+    setContextLabelVisibility(visibility): void {
+        this.contextLabelVisibilitySbj.next(visibility);
+    }
+
+    setContextLabelValue(value): void {
+        this.contextLabelValueSbj.next(value);
     }
 
     //#endregion

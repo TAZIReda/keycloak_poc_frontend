@@ -26,19 +26,11 @@ cds-sidenav-menu {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding-bottom: 0.5rem;
 }
 
-.context-label input {
-  width: 100%;
-  background: transparent;
-  border: none;
-  padding-bottom: 10px;
-  color: var(--text-primary);
-  font-size: 14px;
-  text-align: center;
-  font-family: inherit;
-}
 
-.context-label input:focus {
-  outline: none
+
+.context-label p{
+  color: #8F8F8F;
 }
