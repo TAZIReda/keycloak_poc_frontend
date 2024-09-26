@@ -1,16 +1,13 @@
+
 <cds-sidenav
     [rail]="true"
     [expanded]="expanded"
     [allowExpansion]="true"
     class="cds--side-nav--position"
 >
-    <div *ngIf="contextLabelVisible" class="context-label">
-        <input
-            type="text"
-            [value]="contextLabelText"
-            (input)="editContextLabel($event)"
-        />
-    </div>
+<div *ngIf="contextLabelVisible" class="context-label">
+    <p>{{contextLabelText}}</p>
+</div>
     <ng-container *ngFor="let navigationItem of navigationItems">
         <cds-sidenav-item
             *ngIf="navigationItem.type === 'item'"

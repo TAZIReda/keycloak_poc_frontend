@@ -10,34 +10,34 @@
 @use "./themes/dark-theme/dark-theme.component.scss";
 @use "./themes/starter-theme/starter-theme.component.scss";
 
-body {
-    background-color: var(--background);
-    color: var(--text-primary);
-}
+// body {
+//     background-color: var(--background);
+//     color: var(--text-primary);
+// }
 
-a {
-    color: var(--interactive);
-}
+// a {
+//     color: var(--interactive);
+// }
 
-button {
-    background-color: var(--interactive);
-    color: var(--text-primary);
-    border: none;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
+// button {
+//     background-color: var(--interactive);
+//     color: var(--text-primary);
+//     border: none;
+//     padding: 0.5rem 1rem;
+//     cursor: pointer;
 
-    &:hover {
-        background-color: var(--focus);
-    }
-}
+//     &:hover {
+//         background-color: var(--focus);
+//     }
+// }
 
-input,
-select,
-textarea {
-    background-color: var(--layer);
-    color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
-}
+// input,
+// select,
+// textarea {
+//     background-color: var(--layer);
+//     color: var(--text-primary);
+//     border: 1px solid var(--border-subtle);
+// }
 
 /////////////////
 
@@ -46,7 +46,6 @@ textarea {
     -ms-flex: 0 0 3rem;
     flex: 0 0 3rem;
     width: 100%;
-    background-color: #ffffff;
 }
 
 .cds--side-nav__toggle {
@@ -73,7 +72,6 @@ textarea {
 }
 
 .cds--side-nav__toggle:focus {
-    outline: 2px solid #0f62fe;
     outline-offset: -2px;
 }
 
@@ -85,7 +83,7 @@ textarea {
 
 .cds--side-nav__items > :first-child {
     flex: 1 1 0%;
-    padding: 1rem 0 0;
+    // padding: 0.5rem 0 0;
     overflow: hidden;
     overflow-y: auto;
 }
