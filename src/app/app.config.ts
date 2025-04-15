@@ -1,8 +1,8 @@
 import { APP_INITIALIZER, ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app.routes';
-import { ErrorInterceptor } from './core/interceptors/error-interceptor';
+// import { ErrorInterceptor } from './core/interceptors/error-interceptor';
 import { AppConfigService } from './core/services/app-config.service';
 import { AppPostAuthConfigService } from './core/services/app-post-auth-config.service';
 import { AuthFactory } from './core/auth/auth.factory';
@@ -11,29 +11,32 @@ import { KeycloakService } from 'keycloak-angular';
 import { AuthFacade } from './core/auth/auth.facade';
 import { KeycloakAuthStrategy } from './auth/strategies/keycloak-auth.strategy';
 
+import { authInterceptor } from './core/auth/interceptors/auth.interceptor';
+
 function initializeKeycloak(keycloak: KeycloakService) {
     console.log('initializeKeycloak');
     return () =>
         keycloak.init({
             config: {
-                url: 'http://localhost:8081/',
-                realm: '',
-                clientId: '',
-            },
+                url: 'http://172.31.64.125:8080/',
+                realm: 'POC_realm', 
+                clientId: 'keycloakPoc', 
+              },
             initOptions: {
+                onLoad: 'login-required', 
                 redirectUri: 'http://localhost:4200',
             },
-            enableBearerInterceptor: true,
-            bearerPrefix: 'Bearer',
         });
 }
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideHttpClient(),
-        provideRouter(routes),
+        AuthFacade,
         KeycloakService,
-        { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+        // RouteStateService,
+        provideRouter(routes),
+        provideHttpClient(),
+        // { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
         {
             provide: APP_INITIALIZER,
             useFactory: (configService: AppConfigService) => () =>
@@ -44,7 +47,7 @@ export const appConfig: ApplicationConfig = {
         {
             provide: AuthStrategy,
             useFactory: (authFactory: AuthFactory) =>
-                authFactory.createAuthStrategy('jwt'),
+                authFactory.createAuthStrategy('keycloak'),
             deps: [AuthFactory],
         },
         {
@@ -57,7 +60,6 @@ export const appConfig: ApplicationConfig = {
             multi: true,
             deps: [AuthStrategy, KeycloakService],
         },
-        AuthFacade,
         {
             provide: APP_INITIALIZER,
             useFactory:
@@ -66,5 +68,6 @@ export const appConfig: ApplicationConfig = {
             deps: [AppPostAuthConfigService],
             multi: true,
         },
+        provideHttpClient(withInterceptors([authInterceptor])),
     ],
 };

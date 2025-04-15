@@ -18,7 +18,6 @@ export class AppConfigService {
             .get<any>('assets/config/app-config/app-config.json')
             .pipe(
                 map((appConfig) => {
-                    console.log(appConfig);
                     this.config = { ...appConfig };
                 })
             );

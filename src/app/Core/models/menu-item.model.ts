@@ -20,27 +20,9 @@ export interface MenuItem {
 
 export const sideNavigationMenu: MenuItem[] = [
     {
-        text: 'Apps',
-        route: ['/'],
-    },
-    {
-        text: 'Tests',
-        route: ['/'],
-    },
-    {
         text: 'Users',
         route: ['users'],
     },
-
-    // {
-    //     text: 'Rout C',
-    //     items: [
-    //         {
-    //             text: 'Rout C - 1',
-    //             route: ['route-c-1'],
-    //         },
-    //     ],
-    // },
 ];
 
 export const topNavigationMenu: MenuItem[] = [

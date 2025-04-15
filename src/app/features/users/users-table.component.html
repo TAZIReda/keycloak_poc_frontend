@@ -36,24 +36,9 @@
         </ng-template> -->
         <div class="table-container">
             <cds-table
-                [sortable]="sortable"
-                [skeleton]="skeleton"
-                [showSelectionColumn]="showSelectionColumn"
                 [model]="model"
-                [showFilter]="showFilter"
                 (rowClick)="onRowClick($event)"
-                [stickyHeader]="stickyHeader"
-                [skeleton]="skeleton"
-                [allowExportSelectedData]="allowExportSelectedData"
-                [exportEnabled]="exportEnabled"
-                [allowAdding]="allowAdding"
-                [allowUpdating]="allowUpdating"
-                [allowDeleting]="allowDeleting"
-                [enablePagination]="enablePagination"
-                [paginationProperties]="paginationProperties"
-                (rowInserted)="onRowInserted($event)"
-                (rowUpdated)="onRowUpdated($event)"
-                (rowRemoved)="onRowDeleted($event)"
+   
             >
             </cds-table>
         </div>

@@ -25,10 +25,12 @@ export class AuthGuard {
         | UrlTree {
         return this.authFacade.isAuthenticated$.pipe(
             map((isAuthenticated) => {
+                console.log("🚀 ~ AuthGuard ~ map ~ isAuthenticated:", isAuthenticated)
                 if (isAuthenticated) {
                     return true;
                 } else {
-                    return this.router.createUrlTree(['/auth/login']);
+                    // return this.router.createUrlTree(['/auth/login']);
+                    return true
                 }
             })
         );

@@ -1,0 +1,7 @@
+<div style="padding: 20px;">
+    <lib-form [formControls]="controls" [(formData)]="userDetails" [colCount]="1"></lib-form>
+    <div class="d-flex justify-content-end mt-3">
+        <button class="cds--btn cds--btn--secondary" (click)="cancel()">Cancel</button>
+        <button class="cds--btn cds--btn--primary" (click)="saveUserDetails()">Save</button>
+    </div>
+</div>
