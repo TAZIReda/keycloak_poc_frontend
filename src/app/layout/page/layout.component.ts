@@ -4,6 +4,7 @@ import {
     Component,
     Inject,
     OnInit,
+    ViewContainerRef,
 } from '@angular/core';
 import { AppLayoutService } from '../../core/services/app-layout.service';
 import { Router, RouterOutlet } from '@angular/router';
@@ -12,7 +13,7 @@ import { NavigationItem } from '../../core/models/navigation-item.model';
 import { LayoutSideNavComponent } from '../components/layout-sidenav/layout-sidenav.component';
 import { LayoutHeaderComponent } from '../components/layout-header/layout-header.component';
 import { CommonModule } from '@angular/common';
-import { InlineLoadingModule, PlaceholderModule } from 'ui-components-lib';
+import { InlineLoadingModule, NotificationModule, NotificationService, PlaceholderModule } from 'ui-components-lib';
 
 @Component({
     selector: 'app-layout',
@@ -26,6 +27,8 @@ import { InlineLoadingModule, PlaceholderModule } from 'ui-components-lib';
         CommonModule,
         PlaceholderModule,
         InlineLoadingModule,
+        NotificationModule
+
     ],
     //changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -41,13 +44,16 @@ export class LayoutComponent implements OnInit {
         private appLayoutService: AppLayoutService,
         private appPostAuthConfigService: AppPostAuthConfigService,
         public router: Router,
-        private cdRef: ChangeDetectorRef
+        private cdRef: ChangeDetectorRef,
+                protected notificationService: NotificationService,
+        private viewContainer: ViewContainerRef,
     ) {
         appPostAuthConfigService.appConfiguredSubject.subscribe(
             (appConfigured) => {
                 this.loading = !appConfigured;
             }
         );
+        this.notificationService.viewContainer = viewContainer;
     }
 
     ngOnInit() {
